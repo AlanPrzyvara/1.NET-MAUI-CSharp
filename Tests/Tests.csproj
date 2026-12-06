@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Testes da lógica pura (Logic/Calculos.cs), sem precisar de celular (rodar: dotnet run, na pasta Tests) -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Logic\Calculos.cs" />
+  </ItemGroup>
+
+</Project>

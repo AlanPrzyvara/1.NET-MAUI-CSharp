@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TrabalhoTaffeV2.Pages.ImcPage"
+             Title="IMC">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <Label Text="Informe peso e altura. A altura pode ser em metros (1,75) ou centímetros (175)." Style="{StaticResource Subtitulo}" />
+
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <VerticalStackLayout>
+                        <Label Text="PESO (KG)" Style="{StaticResource Rotulo}" />
+                        <Border Style="{StaticResource Campo}">
+                            <Entry x:Name="peso" Placeholder="Ex.: 70" Keyboard="Numeric" TextChanged="Atualizar" />
+                        </Border>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1">
+                        <Label Text="ALTURA" Style="{StaticResource Rotulo}" />
+                        <Border Style="{StaticResource Campo}">
+                            <Entry x:Name="altura" Placeholder="Ex.: 1,75" Keyboard="Numeric" TextChanged="Atualizar" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="SEU IMC" Style="{StaticResource Rotulo}" />
+                    <Label x:Name="resultado" Text="—" Style="{StaticResource Resultado}" />
+                    <Label x:Name="classe" FontFamily="OpenSansSemibold" FontSize="17" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

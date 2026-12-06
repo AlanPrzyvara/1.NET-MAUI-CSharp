@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TrabalhoTaffeV2.Pages.SorteioPage"
+             Title="Adivinhe o número">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="16">
+                    <Label x:Name="vidas" FontSize="28" HorizontalOptions="Center" />
+                    <Label x:Name="status" FontSize="18" FontFamily="OpenSansSemibold"
+                           HorizontalTextAlignment="Center" MinimumHeightRequest="50" />
+                    <Border Style="{StaticResource Campo}" WidthRequest="120" HorizontalOptions="Center">
+                        <Entry x:Name="chute" Placeholder="?" Keyboard="Numeric" MaxLength="1"
+                               FontSize="32" HorizontalTextAlignment="Center" ReturnType="Go" />
+                    </Border>
+                    <Button x:Name="chutar" Text="Chutar" Clicked="Chutar_Clicked" />
+                    <Button x:Name="reiniciar" Text="Jogar de novo" Style="{StaticResource Secundario}" Clicked="Reiniciar_Clicked" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

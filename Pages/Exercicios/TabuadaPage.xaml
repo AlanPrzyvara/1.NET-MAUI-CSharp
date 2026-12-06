@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TrabalhoTaffeV2.Pages.TabuadaPage"
+             Title="Tabuada">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <Label Text="Digite um número para ver a tabuada dele." Style="{StaticResource Subtitulo}" />
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout>
+                    <Label Text="NÚMERO" Style="{StaticResource Rotulo}" />
+                    <Border Style="{StaticResource Campo}">
+                        <Entry x:Name="numero" Placeholder="Ex.: 7" Keyboard="Numeric" MaxLength="9" TextChanged="Atualizar" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border x:Name="cardTabuada" Style="{StaticResource Card}" IsVisible="False">
+                <VerticalStackLayout x:Name="linhas" Spacing="10">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="x:String">
+                            <Label Text="{Binding .}" FontSize="20" />
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

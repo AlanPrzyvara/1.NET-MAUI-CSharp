@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TrabalhoTaffeV2.Pages.LoginPage"
+             Shell.NavBarIsVisible="False"
+             SafeAreaEdges="Container">
+    <ScrollView>
+        <VerticalStackLayout Padding="24,32,24,24" Spacing="24" MaximumWidthRequest="480">
+
+            <Border WidthRequest="112" HeightRequest="112" StrokeThickness="0"
+                    StrokeShape="RoundRectangle 32" HorizontalOptions="Center">
+                <Image Source="logo.jpg" Aspect="AspectFill" />
+            </Border>
+
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Bem-vindo!" Style="{StaticResource Titulo}" HorizontalTextAlignment="Center" />
+                <Label Text="Entre ou crie uma conta para acessar os exercícios."
+                       Style="{StaticResource Subtitulo}" HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="16">
+                    <VerticalStackLayout>
+                        <Label Text="USUÁRIO" Style="{StaticResource Rotulo}" />
+                        <Border Style="{StaticResource Campo}">
+                            <Entry x:Name="usuario" Placeholder="Mínimo 3 caracteres, sem espaços"
+                                   Keyboard="Plain" MaxLength="40" ReturnType="Next" />
+                        </Border>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout>
+                        <Label Text="SENHA" Style="{StaticResource Rotulo}" />
+                        <Border Style="{StaticResource Campo}">
+                            <Entry x:Name="senha" Placeholder="Mínimo 6 caracteres"
+                                   IsPassword="True" MaxLength="32" ReturnType="Go" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <Label x:Name="erro" TextColor="{StaticResource Danger}" FontSize="14" IsVisible="False" />
+
+                    <Button Text="Entrar" Clicked="Entrar_Clicked" />
+                    <Button Text="Criar conta" Style="{StaticResource Secundario}" Clicked="Cadastrar_Clicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Continuar como visitante" Style="{StaticResource Link}" Clicked="Visitante_Clicked" />
+            <Label Text="Nada do que você digitar é salvo: as contas existem só enquanto o app está aberto."
+                   Style="{StaticResource Subtitulo}" FontSize="12" HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

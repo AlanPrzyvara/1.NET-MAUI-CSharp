@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TrabalhoTaffeV2.Pages.VogalPage"
+             Title="Vogal ou consoante">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <Label Text="Digite uma letra (ou um número, ou um símbolo)." Style="{StaticResource Subtitulo}" />
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout>
+                    <Label Text="CARACTERE" Style="{StaticResource Rotulo}" />
+                    <Border Style="{StaticResource Campo}">
+                        <Entry x:Name="letra" Placeholder="Ex.: a" MaxLength="1" Keyboard="Plain"
+                               FontSize="28" HorizontalTextAlignment="Center" TextChanged="Atualizar" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout>
+                    <Label Text="RESULTADO" Style="{StaticResource Rotulo}" />
+                    <Label x:Name="resultado" Text="—" Style="{StaticResource Resultado}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

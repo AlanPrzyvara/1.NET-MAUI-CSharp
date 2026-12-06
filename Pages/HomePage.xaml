@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pages="clr-namespace:TrabalhoTaffeV2.Pages"
+             x:Class="TrabalhoTaffeV2.Pages.HomePage"
+             Shell.NavBarIsVisible="False"
+             SafeAreaEdges="Container">
+
+    <CollectionView x:Name="lista" Margin="16,0">
+        <CollectionView.Header>
+            <Grid ColumnDefinitions="*,Auto,Auto" RowDefinitions="Auto,Auto"
+                  ColumnSpacing="8" Padding="4,16,4,20">
+                <Label x:Name="saudacao" Style="{StaticResource Titulo}" />
+                <Label Grid.Row="1" Grid.ColumnSpan="3" Text="Escolha um exercício para começar."
+                       Style="{StaticResource Subtitulo}" />
+                <Button Grid.Column="1" Text="Sobre" Style="{StaticResource Link}"
+                        Padding="8,0" Clicked="Sobre_Clicked" />
+                <Button Grid.Column="2" Text="Sair" Style="{StaticResource Secundario}"
+                        Padding="14,0" MinimumHeightRequest="40" FontSize="14" Clicked="Sair_Clicked" />
+            </Grid>
+        </CollectionView.Header>
+
+        <CollectionView.ItemsLayout>
+            <GridItemsLayout Orientation="Vertical" Span="2"
+                             HorizontalItemSpacing="12" VerticalItemSpacing="12" />
+        </CollectionView.ItemsLayout>
+
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="pages:Exercicio">
+                <Border Style="{StaticResource Card}" Padding="16" HeightRequest="150">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="Abrir" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="{Binding Icone}" FontSize="30" />
+                        <Label Text="{Binding Titulo}" FontFamily="OpenSansSemibold" FontSize="16" />
+                        <Label Text="{Binding Descricao}" Style="{StaticResource Subtitulo}"
+                               FontSize="13" MaxLines="2" LineBreakMode="TailTruncation" />
+                    </VerticalStackLayout>
+                </Border>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+
+        <CollectionView.Footer>
+            <BoxView HeightRequest="24" Color="Transparent" />
+        </CollectionView.Footer>
+    </CollectionView>
+</ContentPage>
