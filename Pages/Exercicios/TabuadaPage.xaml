@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:TrabalhoTaffeV2.Controls"
              x:Class="TrabalhoTaffeV2.Pages.TabuadaPage"
              Title="Tabuada">
     <ScrollView>
@@ -8,12 +9,7 @@
             <Label Text="Digite um número para ver a tabuada dele." Style="{StaticResource Subtitulo}" />
 
             <Border Style="{StaticResource Card}">
-                <VerticalStackLayout>
-                    <Label Text="NÚMERO" Style="{StaticResource Rotulo}" />
-                    <Border Style="{StaticResource Campo}">
-                        <Entry x:Name="numero" Placeholder="Ex.: 7" Keyboard="Numeric" MaxLength="9" TextChanged="Atualizar" />
-                    </Border>
-                </VerticalStackLayout>
+                <c:Campo x:Name="numero" Rotulo="NÚMERO" Placeholder="Ex.: 7" MaxLength="9" TextChanged="Atualizar" />
             </Border>
 
             <Border x:Name="cardTabuada" Style="{StaticResource Card}" IsVisible="False">

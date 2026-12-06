@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:TrabalhoTaffeV2.Controls"
              x:Class="TrabalhoTaffeV2.Pages.TemperaturaPage"
              Title="Temperatura">
     <ScrollView>
@@ -9,19 +10,9 @@
 
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Spacing="16">
-                    <VerticalStackLayout>
-                        <Label Text="CELSIUS (°C)" Style="{StaticResource Rotulo}" />
-                        <Border Style="{StaticResource Campo}">
-                            <Entry x:Name="celsius" Placeholder="Ex.: 36,5" Keyboard="Numeric" FontSize="24" TextChanged="Celsius_Changed" />
-                        </Border>
-                    </VerticalStackLayout>
+                    <c:Campo x:Name="celsius" Rotulo="CELSIUS (°C)" Placeholder="Ex.: 36,5" TextChanged="Celsius_Changed" />
                     <Label Text="⇅" FontSize="22" TextColor="{StaticResource Accent}" HorizontalOptions="Center" />
-                    <VerticalStackLayout>
-                        <Label Text="FAHRENHEIT (°F)" Style="{StaticResource Rotulo}" />
-                        <Border Style="{StaticResource Campo}">
-                            <Entry x:Name="fahrenheit" Placeholder="Ex.: 97,7" Keyboard="Numeric" FontSize="24" TextChanged="Fahrenheit_Changed" />
-                        </Border>
-                    </VerticalStackLayout>
+                    <c:Campo x:Name="fahrenheit" Rotulo="FAHRENHEIT (°F)" Placeholder="Ex.: 97,7" TextChanged="Fahrenheit_Changed" />
                 </VerticalStackLayout>
             </Border>
         </VerticalStackLayout>

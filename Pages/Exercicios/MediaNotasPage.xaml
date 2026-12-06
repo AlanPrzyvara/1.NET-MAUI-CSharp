@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:TrabalhoTaffeV2.Controls"
              x:Class="TrabalhoTaffeV2.Pages.MediaNotasPage"
              Title="Média de notas">
     <ScrollView>
@@ -9,30 +10,10 @@
 
             <Border Style="{StaticResource Card}">
                 <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="16">
-                    <VerticalStackLayout>
-                        <Label Text="NOTA 1" Style="{StaticResource Rotulo}" />
-                        <Border Style="{StaticResource Campo}">
-                            <Entry x:Name="n1" Placeholder="0 a 10" Keyboard="Numeric" TextChanged="Atualizar" />
-                        </Border>
-                    </VerticalStackLayout>
-                    <VerticalStackLayout Grid.Column="1">
-                        <Label Text="NOTA 2" Style="{StaticResource Rotulo}" />
-                        <Border Style="{StaticResource Campo}">
-                            <Entry x:Name="n2" Placeholder="0 a 10" Keyboard="Numeric" TextChanged="Atualizar" />
-                        </Border>
-                    </VerticalStackLayout>
-                    <VerticalStackLayout Grid.Row="1">
-                        <Label Text="NOTA 3" Style="{StaticResource Rotulo}" />
-                        <Border Style="{StaticResource Campo}">
-                            <Entry x:Name="n3" Placeholder="0 a 10" Keyboard="Numeric" TextChanged="Atualizar" />
-                        </Border>
-                    </VerticalStackLayout>
-                    <VerticalStackLayout Grid.Row="1" Grid.Column="1">
-                        <Label Text="NOTA 4" Style="{StaticResource Rotulo}" />
-                        <Border Style="{StaticResource Campo}">
-                            <Entry x:Name="n4" Placeholder="0 a 10" Keyboard="Numeric" TextChanged="Atualizar" />
-                        </Border>
-                    </VerticalStackLayout>
+                    <c:Campo x:Name="n1" Rotulo="NOTA 1" Placeholder="0 a 10" TextChanged="Atualizar" />
+                    <c:Campo x:Name="n2" Grid.Column="1" Rotulo="NOTA 2" Placeholder="0 a 10" TextChanged="Atualizar" />
+                    <c:Campo x:Name="n3" Grid.Row="1" Rotulo="NOTA 3" Placeholder="0 a 10" TextChanged="Atualizar" />
+                    <c:Campo x:Name="n4" Grid.Row="1" Grid.Column="1" Rotulo="NOTA 4" Placeholder="0 a 10" TextChanged="Atualizar" />
                 </Grid>
             </Border>
 

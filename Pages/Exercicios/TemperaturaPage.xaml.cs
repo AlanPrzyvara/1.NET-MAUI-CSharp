@@ -1,3 +1,4 @@
+using TrabalhoTaffeV2.Controls;
 using TrabalhoTaffeV2.Logic;
 
 namespace TrabalhoTaffeV2.Pages;
@@ -14,7 +15,7 @@ public partial class TemperaturaPage : ContentPage
     void Fahrenheit_Changed(object sender, TextChangedEventArgs e) =>
         Converter(fahrenheit, celsius, Calculos.FahrenheitParaCelsius);
 
-    void Converter(Entry origem, Entry destino, Func<double, double> conversao)
+    void Converter(Campo origem, Campo destino, Func<double, double> conversao)
     {
         if (sincronizando) return;
         sincronizando = true;
